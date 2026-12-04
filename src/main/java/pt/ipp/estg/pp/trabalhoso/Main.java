@@ -10,6 +10,12 @@ public class Main {
         int consumersAmount = Integer.parseInt(args[1]);
         int taks = Integer.parseInt(args[2]);
         int capacity = Integer.parseInt(args[3]);
+
+        if(producersAmount < 1 ||consumersAmount < 1 ||taks < 1 ||capacity < 1 ){
+            System.out.println("Todos os argumentos têm de ser maiores que 0");
+            return;
+        }
+
         boolean sync = Boolean.parseBoolean(args[4]);
         Thread[] producers = new Thread[producersAmount];
         Thread[] consumers = new Thread[consumersAmount];
