@@ -25,12 +25,12 @@ public class Main {
         SystemStats stats = new SystemStats(taks, consumersAmount, sync);
 
         for(int i = 0; i<producersAmount; i++){
-            producers[i] = new Thread(new Producer(i, queue, stats));
+            producers[i] = new Thread(new Producer(i+1, queue, stats));
             producers[i].start();
         }
 
         for(int i = 0; i<consumersAmount; i++){
-            consumers[i] = new Thread(new Consumer(i, queue, stats));
+            consumers[i] = new Thread(new Consumer(i+1, queue, stats));
             consumers[i].start();
         }
 
@@ -65,7 +65,7 @@ public class Main {
 
         int[] porConsumidor = stats.getProcessadasPorConsumidor();
         for (int i = 0; i < porConsumidor.length; i++) {
-            System.out.println("Consumidor " + i + ": " + porConsumidor[i] + " tarefas");
+            System.out.println("Consumidor " + i+1 + ": " + porConsumidor[i] + " tarefas");
         }
 
         System.out.printf("Tempo total: %.3f ms%n", tempoMs);
