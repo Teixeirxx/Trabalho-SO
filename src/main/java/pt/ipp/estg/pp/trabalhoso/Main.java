@@ -2,16 +2,21 @@ package pt.ipp.estg.pp.trabalhoso;
 
 public class Main {
     public static void main(String[] args) {
+        if(!(args.length == 5)){
+            System.out.println("Expected args amount = 5");
+            return;
+        }
         int producersAmount = Integer.parseInt(args[0]);
         int consumersAmount = Integer.parseInt(args[1]);
         int taks = Integer.parseInt(args[2]);
         int capacity = Integer.parseInt(args[3]);
+        boolean sync = Boolean.parseBoolean(args[4]);
         Thread[] producers = new Thread[producersAmount];
         Thread[] consumers = new Thread[consumersAmount];
         long time = System.nanoTime();
 
         TaskQueue queue = new TaskQueue(capacity);
-        SystemStats stats = new SystemStats(taks, consumersAmount, true);
+        SystemStats stats = new SystemStats(taks, consumersAmount, sync);
 
         for(int i = 0; i<producersAmount; i++){
             producers[i] = new Thread(new Producer(i, queue, stats));

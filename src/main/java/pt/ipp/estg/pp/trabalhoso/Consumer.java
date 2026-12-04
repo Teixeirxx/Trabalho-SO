@@ -28,7 +28,7 @@ public class Consumer implements Runnable {
 
                   stats.registarProcessamento(id);
 
-                  System.out.println("O consumidor " + (this.id + 1) + " processou a tarefa " + task.getId() + ": " + task.getValor() + "^2 = " + resultado);
+                  //System.out.println("O consumidor " + (this.id + 1) + " processou a tarefa " + task.getId() + ": " + task.getValor() + "^2 = " + resultado);
               }
           }catch(InterruptedException e){
               Thread.currentThread().interrupt();
