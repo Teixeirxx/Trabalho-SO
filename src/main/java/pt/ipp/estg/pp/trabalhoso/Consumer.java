@@ -25,6 +25,7 @@ public class Consumer implements Runnable {
                   }
 
                   long resultado = (long) task.getValor() * task.getValor();
+                  Thread.sleep(5);
 
                   stats.registarProcessamento(id);
 
